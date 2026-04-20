@@ -5,8 +5,6 @@ import { AppLocale, LanguagePreference, normalizeLocale } from "./i18n";
 
 /**
  * 全局状态存储
- *
- * @author yupi
  */
 export const useGlobalStore = defineStore("global", {
   state: () => ({
