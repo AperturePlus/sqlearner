@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(node scripts/verify-levels.mjs)",
+      "Bash(node scripts/replace-yupi.mjs)",
+      "Bash(npx tsc *)"
+    ]
+  }
+}
