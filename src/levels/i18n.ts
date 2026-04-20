@@ -93,7 +93,7 @@ const MAIN_LEVEL_META: Record<string, LevelMeta> = {
   },
   level5: {
     title: "SQL Basics - WHERE Filter",
-    task: "Return `name` and `score` for the student named `Yupi`.",
+    task: "Return `name` and `score` for the student named `Nova`.",
     hint: "Filter with an equality condition in `WHERE`.",
   },
   level6: {
@@ -221,11 +221,26 @@ const MAIN_LEVEL_META: Record<string, LevelMeta> = {
     task: "For each class, return previous and next student names by score descending.",
     hint: "Use `LAG` and `LEAD` in the same window definition.",
   },
+  level31: {
+    title: "Advanced Query - CTE / WITH Clause",
+    task: "Use a CTE to compute the average score per class, then return `name`, `class_id`, `score`, `avg_score` for students whose score strictly exceeds their class average.",
+    hint: "Write `WITH class_avg AS (...)` first, then join it back to `student`.",
+  },
+  level32: {
+    title: "Window Function - Window Frame (ROWS BETWEEN)",
+    task: "Return `name`, `score`, and `moving_avg` — the average of each student's score together with the row before and after, ordered by `score DESC, id ASC`.",
+    hint: "Use `AVG(score) OVER (ORDER BY score DESC, id ASC ROWS BETWEEN 1 PRECEDING AND 1 FOLLOWING)`.",
+  },
+  level33: {
+    title: "Advanced Query - Self Join + CASE WHEN",
+    task: "Self-join `student` on the same `class_id` with `s1.id < s2.id`, return `name_a`, `name_b`, `score_a`, `score_b`, and `winner` ('a' / 'b' / 'tie') based on score comparison.",
+    hint: "Use `s1.class_id = s2.class_id AND s1.id < s2.id` as the join condition, then a `CASE WHEN` for the winner column.",
+  },
 };
 
 const MAIN_ANSWER_OVERRIDES: Record<string, string> = {
   level3: "select name as student_name, age as student_age from student",
-  level5: "select name, score from student where name = 'Yupi'",
+  level5: "select name, score from student where name = 'Nova'",
   level6: "select name, age from student where name != 'HotDog'",
   level8: "select name, score from student where name not like '%Li%'",
   level9:
@@ -245,6 +260,39 @@ const MAIN_ANSWER_OVERRIDES: Record<string, string> = {
     "SELECT id, name, UPPER(name) AS upper_name\n" +
     "FROM student\n" +
     "WHERE name = 'HotDog';",
+  level31:
+    "WITH class_avg AS (\n" +
+    "    SELECT class_id, AVG(score) AS avg_score\n" +
+    "    FROM student\n" +
+    "    GROUP BY class_id\n" +
+    ")\n" +
+    "SELECT s.name, s.class_id, s.score, ca.avg_score\n" +
+    "FROM student s\n" +
+    "JOIN class_avg ca ON s.class_id = ca.class_id\n" +
+    "WHERE s.score > ca.avg_score;",
+  level32:
+    "SELECT\n" +
+    "    name,\n" +
+    "    score,\n" +
+    "    AVG(score) OVER (\n" +
+    "        ORDER BY score DESC, id ASC\n" +
+    "        ROWS BETWEEN 1 PRECEDING AND 1 FOLLOWING\n" +
+    "    ) AS moving_avg\n" +
+    "FROM student\n" +
+    "ORDER BY score DESC, id ASC;",
+  level33:
+    "SELECT\n" +
+    "    s1.name AS name_a,\n" +
+    "    s2.name AS name_b,\n" +
+    "    s1.score AS score_a,\n" +
+    "    s2.score AS score_b,\n" +
+    "    CASE\n" +
+    "        WHEN s1.score > s2.score THEN 'a'\n" +
+    "        WHEN s1.score < s2.score THEN 'b'\n" +
+    "        ELSE 'tie'\n" +
+    "    END AS winner\n" +
+    "FROM student s1\n" +
+    "JOIN student s2 ON s1.class_id = s2.class_id AND s1.id < s2.id;",
 };
 
 const CUSTOM_META: Record<string, LevelMeta> = {
@@ -367,6 +415,21 @@ const CUSTOM_META: Record<string, LevelMeta> = {
     title: "DML Training - Archive and Delete Cancelled Orders",
     task: "Archive old cancelled orders from `orders_live` to `orders_archive`, then delete them from live table.",
     hint: "Run `INSERT ... SELECT` first, then `DELETE`.",
+  },
+  shopClosing: {
+    title: "Closing Up the Corner Store",
+    task: "Group `orders` by status and return `status`, `order_count` (row count), `total_amount` (sum of `amount`). Order by `order_count DESC`, then `status ASC`.",
+    hint: "Use `GROUP BY status`, `COUNT(*)`, `SUM(amount)`, then `ORDER BY` for stable output.",
+  },
+  hrHierarchy: {
+    title: "Who Reports to Whom",
+    task: "For every row in `employees`, return `name`, `manager_name` (CEO shown as `-`), and `salary_level` (`高` / `中` / `低` using thresholds 20000 / 10000).",
+    hint: "Self-join `employees LEFT JOIN employees` on `manager_id`; use `COALESCE` for the CEO and `CASE WHEN` for the bucket.",
+  },
+  nightAlerts: {
+    title: "Late-Night Alert Burst",
+    task: "From `server_logs`, return `ts`, `service`, `log_level`, and `error_count_3` — the number of ERROR rows inside the sliding window of the current row + 2 preceding, partitioned by `service` and ordered by `ts`.",
+    hint: "Use `SUM(CASE WHEN log_level='ERROR' THEN 1 ELSE 0 END) OVER (PARTITION BY service ORDER BY ts ROWS BETWEEN 2 PRECEDING AND CURRENT ROW)`.",
   },
 };
 

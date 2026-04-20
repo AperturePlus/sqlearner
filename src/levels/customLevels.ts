@@ -22,6 +22,9 @@ import dmlDeleteRiskLogin from "./custom/dml-delete-risk-login";
 import dmlInsertSelectCandidate from "./custom/dml-insert-select-candidate";
 import dmlUpdateTeacherBonus from "./custom/dml-update-teacher-bonus";
 import dmlArchiveCancelledOrders from "./custom/dml-archive-cancelled-orders";
+import shopClosing from "./custom/小店打烊清算";
+import hrHierarchy from "./custom/打工人上下级";
+import nightAlerts from "./custom/夜半告警分析";
 
 /**
  * 自定义关卡列表
@@ -51,6 +54,9 @@ const customLevels: LevelType[] = [
   dmlInsertSelectCandidate,
   dmlUpdateTeacherBonus,
   dmlArchiveCancelledOrders,
+  shopClosing,
+  hrHierarchy,
+  nightAlerts,
 ];
 
 export default customLevels;
