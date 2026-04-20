@@ -12,7 +12,7 @@ create table if not exists `student`
 insert into `student` (`name`, `age`, `class_id`, `score`, `exam_num`)
 values ('Jake', 25, 1, 2.5, 1);
 insert into `student` (`name`, `age`, `class_id`, `score`, `exam_num`)
-values ('Yupi', 18, 1, 400, 4);
+values ('Nova', 18, 1, 400, 4);
 insert into `student` (`name`, `age`, `class_id`, `score`, `exam_num`)
 values ('HotDog', 40, 2, 600, 4);
 insert into `student` (`name`, `age`, `class_id`, `score`, `exam_num`)
@@ -48,4 +48,4 @@ values ('NewStudent2', 21, 2, 180, 2);
 insert into `student_new` (`name`, `age`, `class_id`, `score`, `exam_num`)
 values ('Jake', 25, 1, 2.5, 1);
 insert into `student_new` (`name`, `age`, `class_id`, `score`, `exam_num`)
-values ('Yupi', 18, 1, 400, 4);
+values ('Nova', 18, 1, 400, 4);
